@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澳门漫游 · 一日游路线规划器</title>
+<meta name="description" content="选择口岸、出行人数、交通预算、必去景点与兴趣偏好，在模拟路网上规划澳门一日游。">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div aria-hidden="true" style="height:0; width:0; position:absolute; overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.4 9a2.75 2.75 0 1 1 4 2.5q-1.4.7-1.4 2M12 17h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol><symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5Q18 3 12 6v14"/></symbol><symbol id="ic-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></symbol><symbol id="ic-route" viewBox="0 0 24 24"><path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8"/><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/></symbol><symbol id="ic-culture" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="ic-cup" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol><symbol id="ic-game" viewBox="0 0 24 24"><path d="M9 17l-3 2a3 3 0 0 1-4-3L4 8q1-3 4-3l4 1 4-1q3 0 4 3l2 8a3 3 0 0 1-4 3l-3-2zM6 12h4m-2-2v4m7-1h.3m2-3h.3"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol><symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="M4 13l2-4 5-1 5 5h4M11 8l-2 6 5 3v5M8 17l-4 5"/></symbol><symbol id="ic-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M4 7h16M4 13h16M7 16h1m8 0h1M7 21v1m10-1v1"/></symbol><symbol id="ic-rail" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 6h14M5 12h14M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></symbol><symbol id="ic-taxi" viewBox="0 0 24 24"><path d="M3 18v-6l3-6h12l3 6v6zM4 12h16M6 15h2m8 0h2M6 18v3m12-3v3M10 3h4"/></symbol><symbol id="ic-food" viewBox="0 0 24 24"><path d="M5 3v6q0 4 3 4t3-4V3M8 3v18m11 0V3q-4 2-4 7v4h4"/></symbol><symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M21 8H4C1 8 2 4 5 4h13v4M3 7v13h18V8m0 4h-6v4h6"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q3-3 8 0t7 0v10q-3 3-7 0t-8 0"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V12m8 8V4m8 16V9"/></symbol></defs></svg></div>
+<header><div class="wrap bar">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="#116962" d="M2 11 14 6v27L2 38Z"/><path fill="#30988b" d="m16 6 11 5v27l-11-5Z"/><path fill="#116962" d="m29 11 11-5v27l-11 5Z"/><path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" d="M7 28q2-11 11-5t15-3"/><circle cx="7" cy="28" r="2.7" fill="#fff"/><path d="M41 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0" fill="#e76836" stroke="#fff" stroke-width="1.7"/><circle cx="33" cy="10" r="3" fill="white"/></svg><h1>澳门漫游</h1><span>一日游路线规划器</span></div>
+<nav><button id="catalog"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>景点图鉴</button><button id="help"><svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg>规划说明</button><button id="export" class="outlined" disabled><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>导出行程</button></nav>
+</div></header>
+<main class="wrap">
+<form id="form" class="panel" novalidate>
+<div class="headline"><h2>行程设置</h2><button type="button" id="reset" class="subtle"><svg class="ic" aria-hidden="true"><use href="#ic-reset"/></svg>重置</button></div>
+<div class="segments" aria-label="规划模式"><button type="button" id="basic" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>基础版</button><button type="button" id="advanced" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>进阶版</button></div>
+<div class="pair ports">
+<label>进入口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="enter"><option value="10">半岛口岸</option><option value="11">横琴口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+<button type="button" id="swap" aria-label="对调进出口岸" title="对调进出口岸"><svg class="ic" aria-hidden="true"><use href="#ic-swap"/></svg></button>
+<label>离开口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="exit"><option value="11">横琴口岸</option><option value="10">半岛口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+</div>
+<div class="pair">
+<div><label for="people">出行人数</label><div class="field stepper"><button type="button" id="less" aria-label="减少人数"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><input id="people" aria-label="出行人数" type="number" value="2" min="1" step="1" max="50" required inputmode="numeric"><button type="button" id="more" aria-label="增加人数"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button></div></div>
+<label>总交通预算<span class="field cash"><input id="budget" type="number" min="0" value="120" max="999999" step="0.01" required inputmode="decimal"><small>MOP</small></span></label>
+</div>
+<section class="must">
+<div class="headline"><h3>必去景点 <small id="mcount"></small></h3><button id="clear" type="button" class="subtle">清空</button></div>
+<div id="choices"></div>
+</section>
+<section class="pref">
+<div class="headline"><h3>偏好权重 <button type="button" id="explain" aria-label="偏好权重说明"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg></button></h3><small id="prefhint">权重越高越优先</small></div>
+<div id="sliders"></div></section>
+<details id="timing"><summary><svg class="ic" aria-hidden="true"><use href="#ic-clock"/></svg><span>时间与步行</span><small id="duration"></small><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></summary>
+<div class="pair">
+<label>出发时间<input type="time" id="from" class="field" value="09:00" required></label>
+<label>最晚抵达<input type="time" id="to" class="field" value="21:00" required></label>
+</div>
+<label id="walkLabel">全天步行上限<span class="field cash"><input type="number" id="walk" value="120" min="0" max="1440" required inputmode="numeric"><small>分钟</small></span></label>
+<p id="timingnote">进阶版会在生活类景点安排 75 分钟午餐及午休，另留 45 分钟晚餐。</p>
+</details>
+<p id="invalid" role="alert" hidden></p>
+<button class="primary" type="submit" id="plan"><svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg><span>生成行程</span></button>
+</form>
+<div id="result">
+<section class="panel atlas" id="map" aria-label="模拟路线地图">
+<div id="mapinner"><svg viewBox="0 0 1000 510" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="world" id="world" preserveAspectRatio="xMidYMid meet">
+<defs><symbol id="stpaul" viewBox="0 0 100 100">
+ <defs>
+  <g id="mspcol"><path fill="#ad6240" d="M-2 0h5v24h-5z"/><path fill="#ffebaf" d="M-2 1h3v23h-3z"/><path fill="#fff8da" d="M-3 1h6v2h-6zM-3 21h6v2h-6z"/></g>
+  <g id="msparch"><path d="M-6 0v-10a6 6 0 0 1 12 0V0" fill="#a25c3d" stroke="#fff2c9" stroke-width="2"/><path d="M-4 0v-9a5 5 0 0 1 10 0V0" fill="#244a55"/><path d="M-8-9h4m8 0h4" stroke="#fff5d5" stroke-width="2"/></g>
+  <g id="msptop"><path d="M-2 0h4L0-6Z" fill="#cf8242"/><circle cy="-5" r="1.55" fill="#a97046"/></g>
+ </defs>
+ <ellipse cx="51" cy="89" rx="45" ry="5" fill="#326c68" opacity=".25"/>
+ <path d="M2 86q-1-9 7-9q-3-13 9-14l60-2q12-8 10 8q10-1 7 10q6 8-1 9L3 89Z" fill="#339771"/>
+ <path d="M3 83q-1-7 8-5q-2-9 9-8v16L3 87ZM79 86V74q8-8 13 3q8 0 4 8Z" fill="#87c94c"/>
+ <path d="M13 80L6 89l10 2h70l7-3-10-9Z" fill="#b7734b"/>
+ <path d="M14 79 7 89h81l-8-10Z" fill="#f6b964"/>
+ <path d="M9 87h77M12 84.5h72M14 82h68" fill="none" stroke="#ffffdb" stroke-width="1.6"/>
+ <path d="M14 80V48q10-2 11-13q8-1 9-11l13-11 7 2 12 10q1 11 9 13q0 10 11 13v31l-6-2Z" fill="#a8633d"/>
+ <path d="M14 79V48q10-2 11-13q9-2 9-11l13-11 13 11q0 10 10 11q2 11 10 13v31Z" fill="#f2b563"/>
+ <path d="M23 47q5-4 5-11l9-6v16Zm48 0q-5-4-5-11l-9-6v16Z" fill="#d98743"/>
+ <path d="M47 4v11m-4-8h8" stroke="#785243" stroke-width="2.25" stroke-linecap="round"/>
+ <path d="M31 26q5-9 16-13q11 4 16 13" fill="#ffe091" stroke="#b1643c" stroke-width="2"/>
+ <path d="M35 24q6-7 12-9q6 2 12 9" fill="none" stroke="#fff6cf" stroke-width="2"/>
+ <circle cx="47" cy="21" r="2.5" fill="#b76a37"/>
+ <use href="#msptop" x="16" y="48"/><use href="#msptop" x="78" y="48"/><use href="#msptop" x="26" y="35"/><use href="#msptop" x="68" y="35"/>
+ <path d="M13 49h69M13 61h69M24 36h47M32 26h31" fill="none" stroke="#a65d39" stroke-width="3.6"/>
+ <path d="M12 47h70M12 59h70M22 34h50M31 24h32" fill="none" stroke="#fff2bf" stroke-width="2.4"/>
+ <use href="#mspcol" transform="translate(17 62) scale(.95 .73)"/><use href="#mspcol" transform="translate(34 62) scale(.95 .73)"/><use href="#mspcol" transform="translate(60 62) scale(.95 .73)"/><use href="#mspcol" transform="translate(77 62) scale(.95 .73)"/>
+ <use href="#msparch" transform="translate(25.5 79) scale(.78 .82)"/><use href="#msparch" transform="translate(68.5 79) scale(.78 .82)"/><use href="#msparch" transform="translate(47 79) scale(1.2 1)"/>
+ <path d="M16 50v8m18-8v8m26-8v8m17-8v8M36 37v9m22-9v9M40 27v6m14-6v6" stroke="#ffe6a9" stroke-width="3.8"/>
+ <path d="M38 57v-4l9-3 9 3v4Z" fill="#b36843"/><path d="M40 56h14m-14-2 7-3 7 3" fill="none" stroke="#ffe8ab" stroke-width="1.6"/>
+ <path d="M22 57v-3a4 4 0 0 1 8 0v3zm42 0v-3a4 4 0 0 1 8 0v3zM44 33v-3a3 3 0 0 1 6 0v3z" fill="#3d6260"/>
+ <circle cx="47" cy="42" r="4.6" fill="#234f58" stroke="#fff1bd" stroke-width="1.6"/>
+ <path d="M28 41h5m28 0h5m-36-3v6m34-6v6" stroke="#fff1bf" stroke-width="2.2"/>
+</symbol>
+<symbol id="lotus" viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="mlotgold" x1="0" y1="0" x2="1" y2=".1" gradientUnits="objectBoundingBox"><stop stop-color="#e1822c"/><stop offset=".3" stop-color="#ffd469"/><stop offset=".55" stop-color="#ffe8a1"/><stop offset=".76" stop-color="#f6ae39"/><stop offset="1" stop-color="#c56525"/></linearGradient>
+  <linearGradient id="mlotball" x1=".4" y1="0" x2=".6" y2="1"><stop stop-color="#ffce6c"/><stop offset=".5" stop-color="#eda438"/><stop offset="1" stop-color="#bd642b"/></linearGradient>
+  <g id="mlotwing"><path d="M49 67Q24 43 22 17Q38 34 47 50L43 27L37 10Q33 29 49 67Z" fill="#b76630"/><path d="M46 61Q27 36 25 24Q44 50 46 61M39 16Q39 35 46 48L44 39Z" fill="#ffe691"/></g>
+ </defs>
+ <ellipse cx="52" cy="88.8" rx="43" ry="5" fill="#337978" opacity=".22"/>
+ <path d="M14 87q-5-4 0-9q2-9 12-4H75q10-11 12 4q9 0 7 7l-21 3Z" fill="#359a74"/>
+ <path d="M7 87q2-9 9-7q6-5 15 5h40q10-13 18-4q4-2 7 5L78 89H25Z" fill="#96ca56"/>
+ <path d="M41 71Q40 61 30 47Q20 31 21 15l15 15q-2-14 2-22l8 17L50 3l4 22 8-17q4 8 2 22l15-15Q80 31 70 47Q60 61 59 71Z" fill="url(#mlotgold)" stroke="#b87434" stroke-width="1.4" stroke-linejoin="round"/>
+ <use href="#mlotwing"/><use href="#mlotwing" transform="translate(100 0) scale(-1 1)"/>
+ <path fill="#ef9b33" d="M50 3 45 25l5 31 5-31Z"/><path d="M50 6v46l3-27Z" fill="#fff8c1"/>
+ <path d="M24 29Q50 47 76 29M27 38Q50 53 73 38M31 46Q50 58 69 46M35 53Q50 63 65 53M39 60Q50 67 61 60" fill="none" stroke="#37777b" stroke-width="2"/>
+ <path d="M24 27Q50 45 76 27M27 36Q50 51 73 36M31 44Q50 56 69 44M35 51Q50 61 65 51" fill="none" stroke="#ffecaa" stroke-width="1.4"/>
+ <path d="M36 29Q38 47 47 60M64 29Q62 47 53 60" fill="none" stroke="#fff1a1" stroke-width="1.4"/>
+ <path d="M22 83Q22 62 50 62T78 83L74 89H26Z" fill="url(#mlotball)" stroke="#b7733b" stroke-width="1.2"/>
+ <path d="M25 78q25-17 50 0M29 83q21-18 42 0M24 81q7-17 26-19q19 2 26 19M35 81q3-14 15-19q12 5 15 19M50 63v17" fill="none" stroke="#ffdf84" stroke-width="1.7"/>
+ <path d="M21 81Q50 86 79 81v6Q50 94 21 87Z" fill="#205865"/><path d="M21 82Q50 88 79 82M22 87Q50 92 78 87" stroke="#ffe285" fill="none" stroke-width="1.7"/>
+ <path d="M38 89v-4q12-12 24 0v4Z" fill="#247e87" stroke="#f9c95c" stroke-width="2"/>
+</symbol>
+<symbol id="museum" viewBox="0 0 100 100">
+ <defs>
+  <g id="mmuswindow">
+   <path d="M0 14V4a4 4 0 0 1 8 0v10Z" fill="#225964" stroke="#fffade" stroke-width="1.8"/>
+   <path d="M0 4h8M4 4v10" stroke="#fbe4ba" stroke-width="1.1"/>
+   <path d="M-1.5 15h11" stroke="#fff8d1" stroke-width="2.3"/>
+  </g>
+  <g id="mmusarc">
+   <path d="M0 16V5a5 5 0 0 1 10 0v11Z" fill="#244c59" stroke="#fff6dc" stroke-width="2.4"/>
+   <path d="M3 16V6q0-4 6-4v14Z" fill="#287f78"/>
+   <path d="M-2 6h4m6 0h4" stroke="#fff6dc" stroke-width="2"/>
+  </g>
+  <g id="mmuswing">
+   <path fill="#f39b86" d="M9 44h28v38H9z"/>
+   <path d="M8 44l4-12h23l4 12Z" fill="#d4553c"/><path d="M8 44l4-12h14l4 12Z" fill="#f58254"/>
+   <path d="M14 32l-3 10m7-10-2 10m6-10v10" stroke="#fba56a" stroke-width="1.2"/>
+   <path d="M7 44h31M8 64h29M10 44v35" stroke="#fff3d6" stroke-width="2.6"/>
+   <use href="#mmuswindow" transform="translate(13 48) scale(.78 .8)"/><use href="#mmuswindow" transform="translate(23 48) scale(.78 .8)"/>
+   <use href="#mmusarc" transform="translate(13 67) scale(.8 .9)"/><use href="#mmusarc" transform="translate(24 67) scale(.8 .9)"/>
+  </g>
+ </defs>
+ <ellipse cx="51" cy="88.6" rx="45" ry="5.2" fill="#336767" opacity=".25"/>
+ <path fill="#89bf53" d="M2 81q1-8 21-9h53q14-1 23 10v4Q65 94 2 87Z"/>
+ <path d="M5 86l9-13h74l9 13Z" fill="#f4ce94"/>
+ <use href="#mmuswing"/><use href="#mmuswing" transform="translate(100 0) scale(-1 1)"/>
+ <path fill="#b3543e" d="M29 44l3-11h37l3 11v37l-5 3H33l-4-3Z"/>
+ <path fill="#ff9274" d="M32 38h36v45H32z"/>
+ <path fill="#ffe8c3" d="M31 39h4v45h-4zM65 39h4v45h-4z"/>
+ <path fill="#e7643e" d="M28 37L50 19l22 18z"/>
+ <path fill="#fff6d7" d="M28 38l22-16 22 16Z"/>
+ <path fill="#faac88" d="M35 36l15-11 15 11Z"/>
+ <circle cx="50" cy="32" r="3.4" fill="#327677" stroke="#fff7da" stroke-width="1.8"/>
+ <path d="M28 38h44M29 61h42" fill="none" stroke="#c55542" stroke-width="5"/>
+ <path d="M28 37h44M29 60h42" fill="none" stroke="#fff7df" stroke-width="3.3"/>
+ <use href="#mmuswindow" transform="translate(36 42) scale(.8 1)"/><use href="#mmuswindow" transform="translate(47 42) scale(.8 1)"/><use href="#mmuswindow" transform="translate(57 42) scale(.8 1)"/>
+ <use href="#mmusarc" transform="translate(34 65) scale(.85 1.1)"/><use href="#mmusarc" transform="translate(45 65) scale(1 1.1)"/><use href="#mmusarc" transform="translate(57.5 65) scale(.85 1.1)"/>
+ <path d="M31 82h38l6 8H25Z" fill="#d69160"/><path d="M30 84h40m-42 3h44m-46 3h48" fill="none" stroke="#fff4d1" stroke-width="2"/>
+ <path d="M13 84V57m75 25q-7-16 0-33" stroke="#835c40" fill="none" stroke-width="3.1"/>
+ <path d="M12 73Q0 72 5 60q-3-6 4-11q8-7 11 5q8 20-8 19Z" fill="#1f8566"/>
+ <path d="M8 67Q0 64 6 56q0-8 9-8q6 2 1 9q2 9-8 10" fill="#77c157"/>
+ <path d="M87 54q-11-7-17 3q2-12 13-8q-4-9-12-6q10-9 16 3q0-12 10-10q-6 4-6 11q9-4 9 8q-2-6-10-3q8 3 5 13q-4-8-8-11Z" fill="#1e8361"/>
+ <path d="M87 50q-14-10-17 7q6-10 17-7q0-11 10-14q-10-3-10 14" fill="#74bc49"/>
+ <path d="M1 86q1-8 8-7q4-9 11-1q11-3 9 9Zm72 1q-1-11 8-9q3-9 11-4q4 3 6 12Z" fill="#3c9d64"/>
+ <path d="M6 86q0-8 9-5q5-7 10 5Zm75-1q-2-9 7-7q8-1 8 7Z" fill="#9ccf54"/>
+</symbol>
+<symbol id="wheel" viewBox="0 0 100 100">
+ <defs>
+  <g id="mwhcar">
+   <rect x="-5" y="-4" width="10" height="10" rx="3" fill="#df512e"/>
+   <rect x="-4" y="-3" width="8" height="5.5" rx="1.4" fill="#25465a"/>
+   <path d="M-3 1v-3h3Z" fill="#83d7ce"/>
+   <path d="M-5-3q5-5 10 0Z" fill="#f88743"/>
+   <path d="M-3 4h5" stroke="#ffd28a" stroke-linecap="round" stroke-width="1.4"/>
+  </g>
+  <g id="mwhspoke">
+   <path d="M50 9V76M33 13l34 58" stroke="#e3a442" stroke-width="1.4"/>
+   <path d="M50 9 33 13l-12 12" stroke="#fff9df" stroke-width="1.2" fill="none"/>
+  </g>
+ </defs>
+ <ellipse cx="50" cy="88" rx="46" ry="5.5" fill="#236b70" opacity=".25"/>
+ <path d="M3 84q-2-9 7-9q8-17 16 0q7-4 11 7h26q3-12 11-10q10-16 15 1q9 2 8 11Z" fill="#328c61"/>
+ <path d="M3 85q0-9 9-5q6-10 14-1l50 2q-1-11 9-9l7 5q7-1 6 9Z" fill="#93c75b"/>
+ <path d="M10 88h80l-8-8H18Z" fill="#e59e48"/>
+ <path d="M14 85h71" stroke="#fff5c9" stroke-width="2"/>
+ <path d="M21 82l29-41 29 41" stroke="#955330" stroke-width="4" fill="none"/>
+ <circle cx="50" cy="43" r="33.4" fill="none" stroke="#a86530" stroke-width="5"/>
+ <circle cx="50" cy="42" r="33" fill="none" stroke="#ffcc52" stroke-width="4"/>
+ <circle cx="50" cy="42" r="28" fill="none" stroke="#ec923a" stroke-width="2.3"/>
+ <circle cx="50" cy="42" r="26.5" fill="none" stroke="#fff7d7" stroke-width="1.5"/>
+ <use href="#mwhspoke"/><use href="#mwhspoke" transform="rotate(60 50 42)"/><use href="#mwhspoke" transform="rotate(120 50 42)"/>
+ <use href="#mwhcar" x="50" y="9"/><use href="#mwhcar" x="66.5" y="13.5"/><use href="#mwhcar" x="78.5" y="25.5"/>
+ <use href="#mwhcar" x="83" y="42"/><use href="#mwhcar" x="78.5" y="58.5"/><use href="#mwhcar" x="66.5" y="70.5"/>
+ <use href="#mwhcar" x="50" y="75"/><use href="#mwhcar" x="33.5" y="70.5"/><use href="#mwhcar" x="21.5" y="58.5"/>
+ <use href="#mwhcar" x="17" y="42"/><use href="#mwhcar" x="21.5" y="25.5"/><use href="#mwhcar" x="33.5" y="13.5"/>
+ <path d="M30 84l20-42 20 42" stroke="#995632" stroke-width="5.5" fill="none"/>
+ <path d="M29 83l21-41 19 41" stroke="#ffc055" stroke-width="3.6" fill="none"/>
+ <circle cx="50" cy="42" r="7.5" fill="#ed6d34" stroke="#ffedaa" stroke-width="2.5"/>
+ <circle cx="50" cy="42" r="3.5" fill="#255664"/>
+ <path d="M20 88v-7h60v7Z" fill="#ef7444"/>
+ <path d="M18 81h64m-63 7h62" stroke="#ffe598" stroke-width="2.5"/>
+ <path d="M25 84h5m5 0h5m5 0h10m5 0h5m5 0h5" stroke="#28515d" stroke-width="2.6"/>
+</symbol>
+
+<pattern id="seaRipples" width="83" height="56" patternUnits="userSpaceOnUse"><path fill="none" stroke="#e2fafa" stroke-linecap="round" stroke-width="2.2" d="M10 15h13m5 0h3m16 24h16"/></pattern>
+<linearGradient id="ocean" x2=".3" y2="1"><stop stop-color="#a6e0ed"/><stop offset="1" stop-color="#9ad8e6"/></linearGradient>
+<pattern id="blocks" width="105" height="83" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+<rect width="105" height="83" fill="#fffef8"/><g fill="#eee9d9">
+<rect x="2" y="2" width="37" height="26" rx="3"/><rect x="43" y="2" width="57" height="26" rx="4"/>
+<rect x="2" y="32" width="22" height="46" rx="4"/><rect x="28" y="32" width="41" height="22" rx="4"/><rect x="74" y="32" width="26" height="46" rx="3"/><rect x="28" y="58" width="41" height="20" rx="4"/></g>
+<path d="M6 11h24v12H6zm43 6h44v7H49zm-16 19h29v14H33zm45 2h17v32H78z" fill="#e7dfcb" opacity=".66"/>
+<path d="M5 36h15v29H5Z" fill="#d5e9be"/></pattern>
+<clipPath id="islands"><path d="M-24-10H328Q364 12 372 50Q427 50 444 90L452 165Q470 187 461 218L485 272Q509 303 462 348Q441 383 403 384L366 423Q342 451 296 426L264 395L203 408Q134 407 88 345L72 315Q26 295 13 235L-34 198Z
+M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q967 485 915 477L849 458Q805 480 753 454L692 464Q640 504 595 480L564 449Q554 424 584 396L602 344Q558 321 572 279L543 213Q519 155 569 126Z"/></clipPath>
+<g id="tree"><ellipse cy="4" rx="7" ry="3.4" fill="#629b6f" opacity=".29"/><path stroke="#9c7343" stroke-width="2" d="M0-5v9"/><path d="M-6-6Q-6-15 0-15t6 9A6 6 0 1 1-6-6" fill="#43a67d"/><ellipse cx="-2" cy="-9" rx="4" ry="6" fill="#88c963"/></g>
+<g id="sail"><path d="M-21 0H19l-8 7H-10Z" fill="#23607d"/><path d="M-18-3h15v-26Z" fill="#fff"/><path d="M0-3H15L0-23Z" fill="#f4945d"/><path stroke="white" stroke-linecap="round" stroke-width="2" d="M-20 11h23m5 0h7"/></g>
+<g id="ferry"><ellipse cy="6" rx="35" ry="5" fill="#41819f" opacity=".25"/><path fill="#fff" d="M-36-4h8l8-10h26v-5h7v5l13 10h17L31 6h-57Z"/><path fill="#176b7d" d="M-24-5l6-7H9l9 7z"/><path d="M-12-13v8m8-8v8m8-8v8" stroke="white" stroke-width="2"/><path d="M-35-2h76l-8 6h-61z" fill="#ed7445"/><path fill="#206181" d="M-30 3h64l-6 5h-52Z"/></g>
+<g id="towerCity"><ellipse cy="6" rx="33" ry="7" fill="#82b48b"/><path d="M-19 0q0-17 19-17T19 0" fill="#efe3d2" stroke="#52747b" stroke-width="3"/><path d="M-10 1L-3-69H3L10 1Z" fill="#fff7e9" stroke="#326474" stroke-width="2"/><path d="M5-2L1-59L1-2" fill="#73afb1"/><path d="M0-74v-48" stroke="#305e71" stroke-width="2.7"/><path d="M0-86v-25" stroke="#ec6b45" stroke-dasharray="6 5" stroke-width="4"/><path d="M-19-81h38l-8 15-11 3-11-3Z" fill="#2d6578"/><path d="M-14-82l6-7H8l6 7Z" fill="#ed8448"/><path d="M-19-80h38m-29 12h20m-18-19h16" stroke="#fff7da" stroke-width="3"/><path d="M-15-75h30" stroke="#84bbc1" stroke-width="3"/><path d="M-26 0h52v5h-52Z" fill="#dd9958"/></g>
+<g id="shop">
+<ellipse cy="8" rx="45" ry="9" fill="#5c9d76" opacity=".45"/><path d="M-32 6v-39h61V6Z" fill="#ffdf9c"/><path d="M21-31h10l9 12V4L21 6Z" fill="#d38c57"/><path d="M-25-18h15V5h-15zm23 0h18v16H-2Z" fill="#285f73"/><path d="M-21-17h5v20h-5zm23 1h10v11H2z" fill="#82cecf"/><path d="M-36-32l6-11h51l11 11" fill="#ec6a47"/><path d="M24-43l8 11h6l-9-11Z" fill="#ba5335"/><path d="M-31-29h53l5 11h-65z" fill="#fbf6df"/><path d="M-30-28l-4 11m14-11-2 11m12-11v11m9-11 2 11m9-11 3 11m7-11 5 11" stroke="#ed6753" stroke-width="6"/><use href="#tree" transform="translate(34 6) scale(1.6)"/></g>
+</defs>
+<rect width="1000" height="510" fill="url(#ocean)"/><rect width="1000" height="510" fill="url(#seaRipples)" opacity=".6"/>
+<path d="M-24-10H328Q364 12 372 50Q427 50 444 90L452 165Q470 187 461 218L485 272Q509 303 462 348Q441 383 403 384L366 423Q342 451 296 426L264 395L203 408Q134 407 88 345L72 315Q26 295 13 235L-34 198Z
+M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q967 485 915 477L849 458Q805 480 753 454L692 464Q640 504 595 480L564 449Q554 424 584 396L602 344Q558 321 572 279L543 213Q519 155 569 126Z" fill="#f8f5e9" stroke="#caf2ef" stroke-width="21"/>
+<path d="M-24-10H328Q364 12 372 50Q427 50 444 90L452 165Q470 187 461 218L485 272Q509 303 462 348Q441 383 403 384L366 423Q342 451 296 426L264 395L203 408Q134 407 88 345L72 315Q26 295 13 235L-34 198Z
+M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q967 485 915 477L849 458Q805 480 753 454L692 464Q640 504 595 480L564 449Q554 424 584 396L602 344Q558 321 572 279L543 213Q519 155 569 126Z" fill="url(#blocks)" stroke="#fbf9f0" stroke-width="7"/>
+<g clip-path="url(#islands)">
+<path fill="#c9e8b5" d="M-10 40L92 15l62 52-17 54-64 9L9 100zm300-40 67-7 24 85-90 32-27-79zM241 165l80-23 24 57-74 53-33-15Z M65 267l58 31-16 39H18zM125 382l72-68 61 15 20 84-107 54Z M411 183l42-11 19 47-35 46-31-16ZM378 334l77 16-52 53-57-34Z M567 227l71 28-25 65-62-46ZM583 67l99 35-35 52-62 0Z M691 202l32-49 51 37-11 62-52-6Z M864 13l93 32-30 109-76-19Z M750 299l87-54 24 72-55 39-51-24ZM908 359l90-52 40 92-62 42-75-21ZM616 408l97-48 23 73-35 44-77-19Z"/>
+<path d="M0 217Q97 248 157 205T285 169L411 85M258-14L201 174L253 322L203 409M43 323L144 287L401 197L434 96M9 80L113 122L178 278L302 393L411 372L466 330M0 144Q95 119 159 69T324 15L363 105L412 154L445 291L475 330M94 0L68 90L87 187L115 255L208 357L320 346L367 315L462 290M317 39Q325 143 353 184L375 255L331 327L328 420M531 178L672 127L833 69L938 74L1021 28M573 94L665 247L679 301L758 431L755 480M594 428L734 330L884 283L1037 252M556 258L648 202L805 159L881 73L925 62M563 348L727 289L835 251L887 198L1012 160M696 27L727 122L790 210L850 447M760 39L877 206L927 383L893 477M579 398L688 391L817 443L962 420L1007 390M954 114L912 135L888 224L934 303L994 315" fill="none" stroke="#e4dfd0" stroke-width="13"/><path d="M0 217Q97 248 157 205T285 169L411 85M258-14L201 174L253 322L203 409M43 323L144 287L401 197L434 96M9 80L113 122L178 278L302 393L411 372L466 330M0 144Q95 119 159 69T324 15L363 105L412 154L445 291L475 330M94 0L68 90L87 187L115 255L208 357L320 346L367 315L462 290M317 39Q325 143 353 184L375 255L331 327L328 420M531 178L672 127L833 69L938 74L1021 28M573 94L665 247L679 301L758 431L755 480M594 428L734 330L884 283L1037 252M556 258L648 202L805 159L881 73L925 62M563 348L727 289L835 251L887 198L1012 160M696 27L727 122L790 210L850 447M760 39L877 206L927 383L893 477M579 398L688 391L817 443L962 420L1007 390M954 114L912 135L888 224L934 303L994 315" fill="none" stroke="#fffef8" stroke-width="10"/><use href="#tree" transform="translate(53 84) scale(0.8)"/><use href="#tree" transform="translate(65 92) scale(1.4)"/><use href="#tree" transform="translate(64 110) scale(1)"/><use href="#tree" transform="translate(108 78) scale(1)"/><use href="#tree" transform="translate(114 76) scale(0.8)"/><use href="#tree" transform="translate(137 88) scale(1.2)"/><use href="#tree" transform="translate(116 69) scale(1.2)"/><use href="#tree" transform="translate(138 94) scale(1.2)"/><use href="#tree" transform="translate(124 83) scale(1)"/><use href="#tree" transform="translate(309 64) scale(1.2)"/><use href="#tree" transform="translate(302 50) scale(1.4)"/><use href="#tree" transform="translate(312 43) scale(1.4)"/><use href="#tree" transform="translate(311 67) scale(1.2)"/><use href="#tree" transform="translate(339 85) scale(1)"/><use href="#tree" transform="translate(335 71) scale(1.4)"/><use href="#tree" transform="translate(348 77) scale(0.8)"/><use href="#tree" transform="translate(349 85) scale(1.4)"/><use href="#tree" transform="translate(356 79) scale(0.8)"/><use href="#tree" transform="translate(343 69) scale(0.8)"/><use href="#tree" transform="translate(337 86) scale(1.4)"/><use href="#tree" transform="translate(302 188) scale(1)"/><use href="#tree" transform="translate(273 184) scale(1.2)"/><use href="#tree" transform="translate(308 201) scale(0.8)"/><use href="#tree" transform="translate(67 322) scale(0.8)"/><use href="#tree" transform="translate(105 308) scale(1.2)"/><use href="#tree" transform="translate(94 304) scale(1)"/><use href="#tree" transform="translate(67 304) scale(1.2)"/><use href="#tree" transform="translate(106 315) scale(1.2)"/><use href="#tree" transform="translate(98 316) scale(1.4)"/><use href="#tree" transform="translate(95 310) scale(1.4)"/><use href="#tree" transform="translate(217 380) scale(1.4)"/><use href="#tree" transform="translate(223 359) scale(0.8)"/><use href="#tree" transform="translate(236 374) scale(1.2)"/><use href="#tree" transform="translate(246 373) scale(1)"/><use href="#tree" transform="translate(219 363) scale(1)"/><use href="#tree" transform="translate(212 377) scale(0.8)"/><use href="#tree" transform="translate(405 347) scale(1)"/><use href="#tree" transform="translate(416 342) scale(1.4)"/><use href="#tree" transform="translate(382 342) scale(1.4)"/><use href="#tree" transform="translate(391 364) scale(1.2)"/><use href="#tree" transform="translate(389 363) scale(1.4)"/><use href="#tree" transform="translate(423 229) scale(1)"/><use href="#tree" transform="translate(451 210) scale(1.2)"/><use href="#tree" transform="translate(432 210) scale(1.4)"/><use href="#tree" transform="translate(459 215) scale(1)"/><use href="#tree" transform="translate(438 217) scale(1)"/><use href="#tree" transform="translate(461 218) scale(1.2)"/><use href="#tree" transform="translate(465 215) scale(1.2)"/><use href="#tree" transform="translate(343 313) scale(1)"/><use href="#tree" transform="translate(353 323) scale(0.8)"/><use href="#tree" transform="translate(337 324) scale(0.8)"/><use href="#tree" transform="translate(345 310) scale(1.4)"/><use href="#tree" transform="translate(609 105) scale(1.2)"/><use href="#tree" transform="translate(630 108) scale(0.8)"/><use href="#tree" transform="translate(637 98) scale(1.4)"/><use href="#tree" transform="translate(612 124) scale(0.8)"/><use href="#tree" transform="translate(608 125) scale(1.4)"/><use href="#tree" transform="translate(629 114) scale(1.2)"/><use href="#tree" transform="translate(637 102) scale(1)"/><use href="#tree" transform="translate(619 283) scale(1.2)"/><use href="#tree" transform="translate(606 290) scale(1)"/><use href="#tree" transform="translate(624 279) scale(1)"/><use href="#tree" transform="translate(756 215) scale(1.2)"/><use href="#tree" transform="translate(732 206) scale(1.2)"/><use href="#tree" transform="translate(726 207) scale(1.4)"/><use href="#tree" transform="translate(804 308) scale(1.2)"/><use href="#tree" transform="translate(801 309) scale(1)"/><use href="#tree" transform="translate(819 324) scale(1)"/><use href="#tree" transform="translate(822 310) scale(1.4)"/><use href="#tree" transform="translate(690 405) scale(0.8)"/><use href="#tree" transform="translate(695 427) scale(1)"/><use href="#tree" transform="translate(676 412) scale(1.4)"/><use href="#tree" transform="translate(931 122) scale(0.8)"/><use href="#tree" transform="translate(903 114) scale(1.2)"/><use href="#tree" transform="translate(923 122) scale(0.8)"/><use href="#tree" transform="translate(904 122) scale(1)"/><use href="#tree" transform="translate(982 388) scale(0.8)"/><use href="#tree" transform="translate(949 386) scale(1.2)"/><use href="#tree" transform="translate(967 398) scale(0.8)"/><use href="#tree" transform="translate(983 380) scale(1.4)"/><use href="#tree" transform="translate(980 379) scale(1)"/><use href="#tree" transform="translate(955 376) scale(1.2)"/><use href="#tree" transform="translate(941 387) scale(1)"/><use href="#tree" transform="translate(919 402) scale(1.4)"/><use href="#tree" transform="translate(943 409) scale(1.2)"/><use href="#tree" transform="translate(910 399) scale(1)"/><use href="#tree" transform="translate(944 414) scale(0.8)"/><use href="#tree" transform="translate(905 395) scale(1)"/><use href="#tree" transform="translate(946 414) scale(0.8)"/><use href="#tree" transform="translate(935 419) scale(1)"/><use href="#tree" transform="translate(156 233) scale(1.4)"/><use href="#tree" transform="translate(148 250) scale(1)"/><use href="#tree" transform="translate(145 248) scale(1)"/><use href="#tree" transform="translate(144 252) scale(1.4)"/><use href="#tree" transform="translate(148 229) scale(0.8)"/><use href="#tree" transform="translate(212 348) scale(1.4)"/><use href="#tree" transform="translate(224 335) scale(1.2)"/><use href="#tree" transform="translate(206 347) scale(1)"/><use href="#tree" transform="translate(234 348) scale(1.4)"/><use href="#tree" transform="translate(218 349) scale(1.4)"/><use href="#tree" transform="translate(775 343) scale(1.2)"/><use href="#tree" transform="translate(770 335) scale(0.8)"/><use href="#tree" transform="translate(735 334) scale(0.8)"/><use href="#tree" transform="translate(761 358) scale(1.4)"/><use href="#tree" transform="translate(738 353) scale(1)"/><use href="#tree" transform="translate(157 48) scale(0.8)"/><use href="#tree" transform="translate(131 34) scale(1)"/><use href="#tree" transform="translate(146 37) scale(1.2)"/><use href="#tree" transform="translate(152 47) scale(1.2)"/><use href="#tree" transform="translate(146 46) scale(1.4)"/><use href="#tree" transform="translate(131 29) scale(1.4)"/><use href="#tree" transform="translate(719 123) scale(1.4)"/><use href="#tree" transform="translate(710 96) scale(1)"/><use href="#tree" transform="translate(725 106) scale(0.8)"/><use href="#tree" transform="translate(717 113) scale(0.8)"/><use href="#tree" transform="translate(726 116) scale(1.4)"/><use href="#tree" transform="translate(609 265) scale(0.8)"/><use href="#tree" transform="translate(641 279) scale(1)"/><use href="#tree" transform="translate(619 278) scale(1)"/><use href="#tree" transform="translate(639 283) scale(0.8)"/><use href="#tree" transform="translate(265 282) scale(0.8)"/><use href="#tree" transform="translate(251 276) scale(0.8)"/><use href="#tree" transform="translate(252 273) scale(0.8)"/><use href="#tree" transform="translate(259 262) scale(1.2)"/><use href="#tree" transform="translate(272 279) scale(1.4)"/><use href="#tree" transform="translate(251 261) scale(1.4)"/><use href="#tree" transform="translate(547 195) scale(1.4)"/><use href="#tree" transform="translate(526 217) scale(1.4)"/><use href="#tree" transform="translate(556 219) scale(0.8)"/><use href="#tree" transform="translate(516 203) scale(1.4)"/><use href="#tree" transform="translate(558 210) scale(1)"/><use href="#tree" transform="translate(551 215) scale(1.4)"/><use href="#tree" transform="translate(539 201) scale(1.4)"/></g>
+<g fill="none" stroke-linecap="round">
+<path d="M409 174Q495 103 604 145M403 294L582 185M390 352Q493 403 618 337" stroke="#78b5bd" stroke-width="14"/>
+<path d="M409 174Q495 103 604 145M403 294L582 185M390 352Q493 403 618 337" stroke="#fffdf3" stroke-width="10"/>
+<path d="M409 174Q495 103 604 145M403 294L582 185M390 352Q493 403 618 337" stroke="#ddcbb5" stroke-width="1.7" stroke-dasharray="6 5"/>
+</g>
+<g fill="none" stroke="#fffef4" stroke-linecap="round"><path d="M479 372v-46m69 44v-45" stroke="#6da3ac" stroke-width="5"/><path d="M479 371v-48m69 45v-46" stroke-width="3.5"/><path d="M444 368l35-39 30 43m-50-3 20-36 15 38m22 2 32-45 35 29m-52 12 17-35 18 28" stroke-width="2.5"/></g>
+<use href="#sail" transform="translate(517 69) rotate(-10) scale(.81)"/>
+<use href="#ferry" transform="translate(449 439) rotate(-13) scale(.95)"/>
+<use href="#ferry" transform="translate(75 386) rotate(10) scale(.8)"/>
+<use href="#sail" transform="translate(942 24) scale(.65)"/>
+<g font-size="20" font-weight="600" fill="#63776f" stroke="#fffcf2" stroke-width="5" paint-order="stroke" letter-spacing="4"><text x="163" y="220">澳门半岛</text><text x="766" y="236">氹仔</text><text x="844" y="383">路氹</text></g>
+<use href="#stpaul" x="172" y="39" width="88" height="88"/>
+<use href="#shop" transform="translate(378 165) scale(1.05)"/>
+<use href="#museum" x="79" y="201" width="78" height="78"/>
+<use href="#towerCity" transform="translate(301 337) scale(.9)"/>
+<use href="#museum" x="558" y="83" width="78" height="78"/>
+<use href="#shop" transform="translate(774 94) scale(.95)"/>
+<use href="#lotus" x="849" y="137" width="106" height="106"/>
+<use href="#wheel" x="578" y="212" width="76" height="76"/>
+<use href="#shop" transform="translate(734 403) scale(.83)"/>
+<g transform="translate(395 309) scale(.82)"><ellipse cx="0" cy="1" rx="37" ry="8" fill="#8bb68c"/><path fill="#297a89" d="M-27 1v-23h53V1Z"/><path fill="#9ad8d3" d="M-18-20h4v19h-4zm11 0h4v19h-4zm11 0h4v19H4zm11 0h4v19h-4z"/><path d="M-33-22L0-42l33 20zm5 22h56v5h-56z" fill="#e8a057"/><path d="M-31-19L0-38l31 19z" fill="#fff2c7"/><circle cy="-27" r="4" fill="#dc7649"/><path stroke="#fff5ce" stroke-width="4" d="M-26-21V0m15-21V0M0-21V0m12-21V0m13-21V0m-55-19H30M-31 0H31"/><use href="#tree" x="-32"/></g>
+<g id="lines"></g><g id="marks"></g>
+</svg></div>
+<div class="maptitle"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg> 路线示意图</div>
+<div class="zoom"><button data-zoom="in" title="放大" aria-label="放大地图"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button><button data-zoom="out" title="缩小" aria-label="缩小地图"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><button data-zoom="fit" title="复位" aria-label="显示完整地图"><svg class="ic" aria-hidden="true"><use href="#ic-fit"/></svg></button></div>
+<div class="legend"><span>必去景点</span><span>已规划</span><span>未选入</span></div>
+</section>
+<section class="panel summary" id="summary" aria-live="polite"><div class="busy">正在规划行程…</div></section>
+<div class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span>景点、路网、班次与费用均为模拟数据。仅计算全团交通费，不含门票和餐饮。</span></div>
+</div>
+</main>
+<dialog id="dialog"><div class="headline"><h2 id="dialogtitle"></h2><button id="shut" aria-label="关闭弹窗"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="planner.js"></script><script src="app.js"></script>
+</body></html>
