@@ -17,15 +17,16 @@
 <main class="wrap">
 <form id="form" class="panel" novalidate>
 <div class="headline"><h2>行程设置</h2><button type="button" id="reset" class="subtle"><svg class="ic" aria-hidden="true"><use href="#ic-reset"/></svg>重置</button></div>
+<label class="citypick"><span>城市数据集</span><span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg><select id="city" aria-label="选择城市数据集"><option value="macau-sim">加载中…</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
 <div class="segments" aria-label="规划模式"><button type="button" id="basic" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>基础版</button><button type="button" id="advanced" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>进阶版</button></div>
 <div class="pair ports">
-<label>进入口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="enter"><option value="10">半岛口岸</option><option value="11">横琴口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
-<button type="button" id="swap" aria-label="对调进出口岸" title="对调进出口岸"><svg class="ic" aria-hidden="true"><use href="#ic-swap"/></svg></button>
-<label>离开口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="exit"><option value="11">横琴口岸</option><option value="10">半岛口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+<label><span id="enterLabel">进入口岸</span><span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="enter"></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+<button type="button" id="swap" aria-label="对调起终点" title="对调起终点"><svg class="ic" aria-hidden="true"><use href="#ic-swap"/></svg></button>
+<label><span id="exitLabel">离开口岸</span><span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="exit"></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
 </div>
 <div class="pair">
 <div><label for="people">出行人数</label><div class="field stepper"><button type="button" id="less" aria-label="减少人数"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><input id="people" aria-label="出行人数" type="number" value="2" min="1" step="1" max="50" required inputmode="numeric"><button type="button" id="more" aria-label="增加人数"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button></div></div>
-<label>总交通预算<span class="field cash"><input id="budget" type="number" min="0" value="120" max="999999" step="0.01" required inputmode="decimal"><small>MOP</small></span></label>
+<label>总交通预算<span class="field cash"><input id="budget" type="number" min="0" value="120" max="999999" step="0.01" required inputmode="decimal"><small id="currency">MOP</small></span></label>
 </div>
 <section class="must">
 <div class="headline"><h3>必去景点 <small id="mcount"></small></h3><button id="clear" type="button" class="subtle">清空</button></div>
@@ -198,6 +199,7 @@ M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q96
 <g id="shop">
 <ellipse cy="8" rx="45" ry="9" fill="#5c9d76" opacity=".45"/><path d="M-32 6v-39h61V6Z" fill="#ffdf9c"/><path d="M21-31h10l9 12V4L21 6Z" fill="#d38c57"/><path d="M-25-18h15V5h-15zm23 0h18v16H-2Z" fill="#285f73"/><path d="M-21-17h5v20h-5zm23 1h10v11H2z" fill="#82cecf"/><path d="M-36-32l6-11h51l11 11" fill="#ec6a47"/><path d="M24-43l8 11h6l-9-11Z" fill="#ba5335"/><path d="M-31-29h53l5 11h-65z" fill="#fbf6df"/><path d="M-30-28l-4 11m14-11-2 11m12-11v11m9-11 2 11m9-11 3 11m7-11 5 11" stroke="#ed6753" stroke-width="6"/><use href="#tree" transform="translate(34 6) scale(1.6)"/></g>
 </defs>
+<g id="bg-illustration">
 <rect width="1000" height="510" fill="url(#ocean)"/><rect width="1000" height="510" fill="url(#seaRipples)" opacity=".6"/>
 <path d="M-24-10H328Q364 12 372 50Q427 50 444 90L452 165Q470 187 461 218L485 272Q509 303 462 348Q441 383 403 384L366 423Q342 451 296 426L264 395L203 408Q134 407 88 345L72 315Q26 295 13 235L-34 198Z
 M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q967 485 915 477L849 458Q805 480 753 454L692 464Q640 504 595 480L564 449Q554 424 584 396L602 344Q558 321 572 279L543 213Q519 155 569 126Z" fill="#f8f5e9" stroke="#caf2ef" stroke-width="21"/>
@@ -227,14 +229,16 @@ M569 126Q591 73 642 70L716 28Q733 15 798 20Q878 23 935 76L1045 53V421L992 432Q96
 <use href="#wheel" x="578" y="212" width="76" height="76"/>
 <use href="#shop" transform="translate(734 403) scale(.83)"/>
 <g transform="translate(395 309) scale(.82)"><ellipse cx="0" cy="1" rx="37" ry="8" fill="#8bb68c"/><path fill="#297a89" d="M-27 1v-23h53V1Z"/><path fill="#9ad8d3" d="M-18-20h4v19h-4zm11 0h4v19h-4zm11 0h4v19H4zm11 0h4v19h-4z"/><path d="M-33-22L0-42l33 20zm5 22h56v5h-56z" fill="#e8a057"/><path d="M-31-19L0-38l31 19z" fill="#fff2c7"/><circle cy="-27" r="4" fill="#dc7649"/><path stroke="#fff5ce" stroke-width="4" d="M-26-21V0m15-21V0M0-21V0m12-21V0m13-21V0m-55-19H30M-31 0H31"/><use href="#tree" x="-32"/></g>
+</g>
+<g id="bg-plain" hidden></g>
 <g id="lines"></g><g id="marks"></g>
 </svg></div>
-<div class="maptitle"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg> 路线示意图</div>
+<div class="maptitle"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg> <span id="maptitleText">路线示意图</span></div>
 <div class="zoom"><button data-zoom="in" title="放大" aria-label="放大地图"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button><button data-zoom="out" title="缩小" aria-label="缩小地图"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><button data-zoom="fit" title="复位" aria-label="显示完整地图"><svg class="ic" aria-hidden="true"><use href="#ic-fit"/></svg></button></div>
 <div class="legend"><span>必去景点</span><span>已规划</span><span>未选入</span></div>
 </section>
 <section class="panel summary" id="summary" aria-live="polite"><div class="busy">正在规划行程…</div></section>
-<div class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span>景点、路网、班次与费用均为模拟数据。仅计算全团交通费，不含门票和餐饮。</span></div>
+<div class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span id="disclaimer">景点、路网、班次与费用均为模拟数据。仅计算全团交通费，不含门票和餐饮。</span></div>
 </div>
 </main>
 <dialog id="dialog"><div class="headline"><h2 id="dialogtitle"></h2><button id="shut" aria-label="关闭弹窗"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div><div id="content"></div></dialog>

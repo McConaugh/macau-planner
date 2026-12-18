@@ -1,0 +1,17 @@
+{
+  "default": "macau-sim",
+  "cities": [
+    {
+      "id": "macau-sim",
+      "file": "cities/macau-sim.json",
+      "name": { "zh": "澳门（10 景点 · 模拟）", "en": "Macau (10 spots · simulated)" },
+      "spots": 10
+    },
+    {
+      "id": "synthetic-25",
+      "file": "cities/synthetic-25.json",
+      "name": { "zh": "虚拟城市（25 景点 · 启发式演示）", "en": "Synthetic City (25 spots · heuristic)" },
+      "spots": 25
+    }
+  ]
+}
